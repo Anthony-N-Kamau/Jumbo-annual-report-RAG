@@ -1,11 +1,13 @@
-# Core project dependencies
+# Core dependencies
+
 pymupdf
 numpy
-pandas
 sentence-transformers
-openai
-
-# Optional visual extraction and OCR dependencies
-Pillow
-pytesseract
 PyYAML
+
+# Additional dependencies used by notebooks
+pandas
+Pillow
+
+# Optional: OCR support for future extensions
+# pytesseract

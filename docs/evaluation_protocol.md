@@ -85,3 +85,63 @@ Every report should include:
 - aggregate and subgroup results;
 - failure examples;
 - limitations and deviations from protocol.
+
+## 8. Evaluation performed — Gemma3:4B baseline
+
+The initial evaluation was conducted using 20 questions based on the Jumbo 2025 annual report.
+
+### Dataset
+- Total questions: 20.
+- Dutch questions: 10.
+- English questions: 10.
+- Underlying topics: 10, each represented in both languages.
+- Reference answers and supporting evidence identifiers were provided in `ground_truth.json`.
+
+### Retrieval evaluation
+- Retrieval method: dense vector search.
+- Embedding model: `paraphrase-multilingual-mpnet-base-v2`.
+- Number of retrieved chunks per question: 5.
+- An exact supporting chunk-ID comparison was performed.
+- Exact identifier matches: 6 out of 20 (30%).
+
+**Important:** This result is an identifier-matching diagnostic, not a definitive Recall@5 score. Ground-truth identifiers may be incorrect or incomplete, and alternative retrieved chunks may contain equivalent evidence.
+
+Precision@5, MRR and semantic Recall@5 were not formally calculated.
+
+### Answer evaluation
+Generated answers were manually inspected for:
+- Factual correctness.
+- Completeness.
+- Reporting-year accuracy.
+- Unsupported or incorrect information.
+- Whether relevant information was successfully retrieved and used.
+
+The review was qualitative. No formal 0–2 scoring rubric, claim-level hallucination rate or automated answer-accuracy metric was calculated.
+
+### Bilingual evaluation
+The dataset contained 10 Dutch and 10 English questions. Both language groups were included in the experiment.
+
+However, separate Dutch and English accuracy scores were not calculated.
+
+### Operational evaluation
+The following generation-time measurements were recorded:
+
+| Metric | Result |
+|---|---:|
+| Questions processed | 20 |
+| Average generation time | 16.87 seconds |
+| Median generation time | 15.66 seconds |
+| Total generation time | 337.34 seconds |
+
+These figures represent generation time, not complete end-to-end pipeline latency.
+
+Token totals, retrieval latency, cost and formal error rates were not evaluated.
+
+### Evaluation limitations
+The results represent an initial baseline using one local generation model. They should not be interpreted as a comprehensive benchmark or evidence of production readiness.
+
+Future experiments could introduce formal scoring rubrics, validated evidence annotations, semantic retrieval metrics and separate language-level results.
+
+For the current beginner-level project, the qualitative findings and documented limitations are retained rather than expanding the evaluation scope.
+
+

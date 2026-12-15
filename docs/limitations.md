@@ -1,35 +1,45 @@
-# Limitations and threats to validity
+## Limitations observed in the Gemma3:4B experiment
 
-This document should be updated as the implementation and experiments reveal concrete limitations.
+The initial evaluation of 20 questions identified several practical limitations.
 
-## Source-document limitations
+### Retrieval and ground-truth quality
 
-- The experiment covers one annual report and cannot establish performance on all Jumbo documents or other companies' reports.
-- PDF extraction can lose reading order, table structure, footnotes, superscripts, or visual relationships.
-- OCR and vision systems can misread small text, chart labels, decimal separators, colours, or legends.
-- A page number can differ between the PDF viewer, printed page numbering, and extraction library indexing. Define and preserve a single citation convention.
+- Only 6 of 20 questions (30%) had an exact match between the expected supporting chunk IDs and the retrieved chunk IDs in the top five results.
+- This is an exact identifier matching diagnostic, not a definitive Recall@5 score. Alternative chunks may contain equivalent evidence.
+- At least one ground-truth reference appears incorrect: Q001 references `page_26_chunk_0`, whereas `page_4_chunk_0` contains the relevant commercial strategy passage.
+- These inconsistencies limit the reliability of retrieval evaluation.
 
-## Retrieval limitations
+### Answer quality
 
-- Chunk size, overlap, embedding model, and search configuration can materially affect retrieval.
-- Similarity scores are not calibrated probabilities of relevance.
-- A retrieved chunk may omit context needed to interpret a figure, footnote, or comparison.
-- Retrieval metrics depend on the quality and granularity of human relevance labels.
+Manual inspection identified the following issues:
 
-## Model-comparison limitations
+- Incomplete answers, including omission of one sustainability theme.
+- Confusion between reporting years, resulting in incorrect attribution of financial or sustainability figures.
+- Failure to retrieve or use relevant information about due diligence and employees.
+- Incorrect financial answers and unsupported generated information.
 
-- Hosted models may change behind a stable public model name.
-- Provider APIs may expose different context limits, decoding parameters, tokenisation, safety layers, and defaults.
-- Equal parameter values do not guarantee equivalent decoding behaviour across providers.
-- Automated LLM-as-judge scores can be biased by judge model, answer length, style, or model identity.
-- A single run may not capture output variability. Repeated runs may be needed where stochasticity is enabled.
+These observations are qualitative. A formal automated answer-accuracy score was not calculated.
 
-## Evaluation limitations
+### Language and dataset coverage
 
-- Human reference answers and relevance labels may contain errors.
-- A small evaluation set may not represent the full report or all question types.
-- Aggregate scores can hide poor performance on English, Dutch, numeric, visual, or unanswerable questions.
-- Cost estimates depend on provider pricing, region, discounts, and token accounting at the time of the run.
+- The evaluation contains 20 questions but only 10 underlying topics, with each topic represented in Dutch and English.
+- This provides a basic bilingual test but does not establish consistent performance across a broad range of Dutch and English questions.
+- Dutch and English performance were not separately scored.
+
+### Model and hardware constraints
+
+- The experiment used one local model, `gemma3:4b`, on an Apple M1 MacBook Air with 8 GB unified memory.
+- Results cannot establish that this model is better than alternative models.
+- Average generation time was 16.87 seconds per question, with a median of 15.66 seconds.
+- These timings are specific to the tested hardware and configuration.
+
+### Overall assessment
+
+The experiment demonstrates a functioning local RAG pipeline, but answer accuracy, evidence retrieval and reporting-year attribution require improvement before the system could be relied upon for factual business analysis.
+
+The findings should be interpreted as an initial learning and evaluation baseline, not as evidence of production readiness.
+
+
 
 ## External validity
 
