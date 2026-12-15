@@ -1,8 +1,20 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 01 - Environment Setup
 # MAGIC
 # MAGIC Initialise and inspect the Databricks environment for the Jumbo RAG project.
+
+# COMMAND ----------
+
+# MAGIC %pip install pymupdf sentence-transformers openai PyYAML
+
+# COMMAND ----------
+
+dbutils.library.restartPython()
 
 # COMMAND ----------
 

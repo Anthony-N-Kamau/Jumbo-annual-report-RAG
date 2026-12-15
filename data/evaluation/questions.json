@@ -1,1 +1,144 @@
-[]
+
+[
+  {
+    "question_id": "Q001",
+    "question": "Welke drie elementen staan centraal in de commerciële strategie van Jumbo?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q002",
+    "question": "Wat was de consumentenomzet van Jumbo in 2025?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q003",
+    "question": "Wat was het nettoresultaat van Jumbo in 2025 en hoeveel bedroeg de schuld?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q004",
+    "question": "Hoeveel winkels had Jumbo in totaal in 2025, en hoeveel daarvan waren in Nederland en België?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q005",
+    "question": "Welke vijf thema's vormen de basis van de duurzaamheidsstrategie van Jumbo?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q006",
+    "question": "Hoeveel gram verpakkingsmateriaal gebruikte Jumbo per kilogram product in 2025, en wat is het doel voor 2030?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q007",
+    "question": "Welk percentage voedselverspilling rapporteerde Jumbo in 2025 en wat is het doel voor 2030?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q008",
+    "question": "Uit hoeveel stappen bestaat het due diligence-proces van Jumbo en hoeveel producten zijn geïdentificeerd voor extra aandacht?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q009",
+    "question": "Hoeveel medewerkers had Jumbo in 2025 en wat was de eNPS-score?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q010",
+    "question": "Hoe hoog waren de Scope 1- en 2-emissies en de Scope 3-emissies van Jumbo in 2025?",
+    "question_language": "nl",
+    "answer_language": "nl",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q011",
+    "question": "Which three elements are central to Jumbo's commercial strategy?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q012",
+    "question": "What was Jumbo's consumer revenue in 2025?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q013",
+    "question": "What was Jumbo's net result in 2025, and how much debt did it report?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q014",
+    "question": "How many stores did Jumbo operate in 2025, and how many were located in the Netherlands and Belgium?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q015",
+    "question": "Which five themes form the foundation of Jumbo's sustainability strategy?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q016",
+    "question": "How many grams of packaging material did Jumbo use per kilogram of product in 2025, and what is its 2030 target?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q017",
+    "question": "What percentage of food waste did Jumbo report in 2025, and what is its target for 2030?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q018",
+    "question": "How many steps are included in Jumbo's due diligence process, and how many products were identified for additional attention?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q019",
+    "question": "How many employees did Jumbo have in 2025, and what was its eNPS score?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  },
+  {
+    "question_id": "Q020",
+    "question": "What were Jumbo's Scope 1 and 2 emissions and its Scope 3 emissions in 2025?",
+    "question_language": "en",
+    "answer_language": "en",
+    "question_type": "factual"
+  }
+]
+

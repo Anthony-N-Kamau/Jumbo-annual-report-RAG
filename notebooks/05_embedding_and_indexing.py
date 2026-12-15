@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 05 - Embedding and Indexing
 # MAGIC Generate multilingual embeddings and persist vectors with chunk metadata.
@@ -6,16 +10,22 @@
 
 # COMMAND ----------
 
+# MAGIC %pip install sentence-transformers
+# MAGIC dbutils.library.restartPython()
+
+# COMMAND ----------
+
 from pathlib import Path
 import json
 import numpy as np
 
-INPUT_FILE = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/jumbo_chunks.jsonl"
+PROCESSED_DIR = Path(
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
 )
-OUTPUT_DIR = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/index"
-)
+
+INPUT_FILE = PROCESSED_DIR / "jumbo_chunks.jsonl"
+OUTPUT_DIR = PROCESSED_DIR / "index"
+
 MODEL_NAME = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 
 # COMMAND ----------

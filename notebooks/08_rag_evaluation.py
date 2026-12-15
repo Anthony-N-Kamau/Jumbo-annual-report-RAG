@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 08 - RAG Evaluation
 # MAGIC
@@ -7,20 +11,73 @@
 
 # COMMAND ----------
 
+
 from pathlib import Path
 import json
 import pandas as pd
 
-# Define evaluation data locations.
-PROJECT_ROOT = Path("/Volumes/jumbo_intelligence/knowledge")
-
-QUESTIONS_FILE = PROJECT_ROOT / "evaluation/questions.json"
-GROUND_TRUTH_FILE = PROJECT_ROOT / "evaluation/ground_truth.json"
-
-RESULTS_FILE = (
-    PROJECT_ROOT
-    / "processed/experiments/model_comparison.jsonl"
+# Locate the project repository.
+PROJECT_ROOT = next(
+    (
+        path
+        for path in [Path.cwd(), *Path.cwd().parents]
+        if (path / "configs/evaluation.yaml").exists()
+        and (path / "src/config.py").exists()
+    ),
+    None,
 )
+
+if PROJECT_ROOT is None:
+    raise FileNotFoundError("Could not locate the project root.")
+
+# Load evaluation data from the project repository.
+QUESTIONS_FILE = PROJECT_ROOT / "data/evaluation/questions.json"
+GROUND_TRUTH_FILE = PROJECT_ROOT / "data/evaluation/ground_truth.json"
+
+# Store evaluation results in Unity Catalog.
+PROCESSED_DIR = Path(
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
+)
+
+RESULTS_DIR = PROCESSED_DIR / "experiments"
+RESULTS_FILE = RESULTS_DIR / "model_comparison.jsonl"
+
+# Create the results directory.
+dbutils.fs.mkdirs(str(RESULTS_DIR))
+
+# Check that the evaluation files exist.
+if not QUESTIONS_FILE.is_file():
+    raise FileNotFoundError(
+        f"Questions file not found: {QUESTIONS_FILE}"
+    )
+
+if not GROUND_TRUTH_FILE.is_file():
+    raise FileNotFoundError(
+        f"Ground-truth file not found: {GROUND_TRUTH_FILE}"
+    )
+
+print(f"Project root: {PROJECT_ROOT}")
+print(f"Questions: {QUESTIONS_FILE}")
+print(f"Ground truth: {GROUND_TRUTH_FILE}")
+print(f"Results: {RESULTS_FILE}")
+
+
+# COMMAND ----------
+
+
+def load_questions(path):
+    """Load evaluation questions from a JSON file."""
+
+    with Path(path).open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def load_ground_truth(path):
+    """Load ground-truth evaluation records."""
+
+    with Path(path).open(encoding="utf-8") as file:
+        return json.load(file)
+
 
 # COMMAND ----------
 
@@ -75,7 +132,7 @@ def evaluate_retrieval(results, ground_truth, k=5):
     """Evaluate retrieval performance using question IDs."""
 
     truth_by_id = {
-        item["question_id"]: item.get("relevant_pages", [])
+        item["question_id"]: item.get("supporting_pages", [])
         for item in ground_truth
     }
 
@@ -140,3 +197,38 @@ else:
 # - Dutch or English language quality
 
 print("Evaluation framework prepared.")
+
+# COMMAND ----------
+
+questions = load_questions(QUESTIONS_FILE)
+
+print("Questions loaded:", len(questions))
+print("Unique question IDs:", len({
+    item["question_id"] for item in questions
+}))
+print("Dutch questions:", sum(
+    item["question_language"] == "nl" for item in questions
+))
+print("English questions:", sum(
+    item["question_language"] == "en" for item in questions
+))
+
+# COMMAND ----------
+
+ground_truth = load_ground_truth(GROUND_TRUTH_FILE)
+
+print("Ground-truth records:", len(ground_truth))
+print("Unique question IDs:", len({
+    item["question_id"] for item in ground_truth
+}))
+
+question_ids = {item["question_id"] for item in questions}
+ground_truth_ids = {item["question_id"] for item in ground_truth}
+
+print("Matching IDs:", question_ids == ground_truth_ids)
+print("Missing ground truth:", question_ids - ground_truth_ids)
+print("Unmatched ground truth:", ground_truth_ids - question_ids)
+
+# COMMAND ----------
+
+

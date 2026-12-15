@@ -1,8 +1,18 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 06 - RAG Pipeline
 # MAGIC Retrieve relevant report chunks and generate an answer grounded in them.
 # MAGIC Configure an OpenAI-compatible endpoint and credentials before generation.
+
+# COMMAND ----------
+
+# MAGIC %pip install -U mlflow
+# MAGIC %pip install sentence-transformers
+# MAGIC dbutils.library.restartPython()
 
 # COMMAND ----------
 
@@ -11,12 +21,18 @@ import json
 import os
 import numpy as np
 
-INDEX_DIR = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/index"
+# Load the index from the processed directory.
+PROCESSED_DIR = Path(
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
 )
+
+INDEX_DIR = PROCESSED_DIR / "index"
+
+# Embedding and retrieval settings.
 EMBEDDING_MODEL = (
     "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 )
+
 TOP_K = 5
 
 # COMMAND ----------

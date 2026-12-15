@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 07 - Model Comparison
 # MAGIC Compare two generation models with identical questions and retrieved context.
@@ -11,12 +15,16 @@ import json
 import os
 import pandas as pd
 
-INDEX_DIR = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/index"
+# Use the existing processed directory in Unity Catalog.
+PROCESSED_DIR = Path(
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
 )
-OUTPUT_DIR = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/experiments"
-)
+
+INDEX_DIR = PROCESSED_DIR / "index"
+OUTPUT_DIR = PROCESSED_DIR / "experiments"
+
+# Create the experiment output directory.
+dbutils.fs.mkdirs(str(OUTPUT_DIR))
 
 # COMMAND ----------
 
@@ -44,6 +52,7 @@ def load_questions(path):
 
 # COMMAND ----------
 
+
 def run_model_comparison(questions, retrieve_fn, prompt_fn, generate_fn):
     """Run both models against the same retrieved context."""
 
@@ -51,8 +60,16 @@ def run_model_comparison(questions, retrieve_fn, prompt_fn, generate_fn):
 
     for question_record in questions:
         question = question_record["question"]
+        question_id = question_record["question_id"]
+
+        # Retrieve context once so both models receive identical evidence.
         context = retrieve_fn(question)
         prompt = prompt_fn(question, context)
+
+        # Preserve retrieval ranking while removing duplicate pages.
+        retrieved_pages = list(dict.fromkeys(
+            item["page"] for item in context
+        ))
 
         for model_label, config in MODEL_CONFIG.items():
             api_key = os.getenv(config["api_key_env"])
@@ -69,16 +86,15 @@ def run_model_comparison(questions, retrieve_fn, prompt_fn, generate_fn):
             )
 
             results.append({
-                "question_id": question_record.get("id"),
+                "question_id": question_id,
                 "question": question,
                 "model": model_label,
                 "answer": answer,
-                "retrieved_pages": sorted({
-                    item["page"] for item in context
-                }),
+                "retrieved_pages": retrieved_pages,
             })
 
     return results
+
 
 # COMMAND ----------
 

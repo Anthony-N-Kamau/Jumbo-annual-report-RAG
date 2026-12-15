@@ -1,1 +1,163 @@
-[]
+
+[
+  {
+    "question_id": "Q001",
+    "reference_answer": "Service, assortiment en prijs vormen de drie centrale elementen van Jumbo's commerciële strategie.",
+    "supporting_pages": [26],
+    "supporting_evidence_ids": ["page_26_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; commercial strategy."
+  },
+  {
+    "question_id": "Q002",
+    "reference_answer": "De consumentenomzet bedroeg in 2025 €10,639 miljard.",
+    "supporting_pages": [13],
+    "supporting_evidence_ids": ["page_13_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; consumer revenue."
+  },
+  {
+    "question_id": "Q003",
+    "reference_answer": "Het nettoresultaat bedroeg €33 miljoen en de schuld bedroeg €245 miljoen.",
+    "supporting_pages": [4],
+    "supporting_evidence_ids": ["page_4_chunk_2"],
+    "answerable": true,
+    "notes": "Dutch question; net result and debt."
+  },
+  {
+    "question_id": "Q004",
+    "reference_answer": "Jumbo had 732 winkels: 688 in Nederland en 44 in België.",
+    "supporting_pages": [4],
+    "supporting_evidence_ids": ["page_4_chunk_2"],
+    "answerable": true,
+    "notes": "Dutch question; store network."
+  },
+  {
+    "question_id": "Q005",
+    "reference_answer": "De vijf thema's zijn circulaire bedrijfsvoering, verantwoorder eten, duurzame toeleveringsketens, samen beter in de buurt en goed werkgeverschap.",
+    "supporting_pages": [5],
+    "supporting_evidence_ids": ["page_5_chunk_2"],
+    "answerable": true,
+    "notes": "Dutch question; sustainability strategy."
+  },
+  {
+    "question_id": "Q006",
+    "reference_answer": "Jumbo gebruikte 67,5 gram verpakkingsmateriaal per kilogram product. Het doel voor 2030 is 64,3 gram per kilogram product.",
+    "supporting_pages": [100],
+    "supporting_evidence_ids": ["page_100_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; packaging performance."
+  },
+  {
+    "question_id": "Q007",
+    "reference_answer": "Het voedselverspillingspercentage was 0,97% in 2025. Het doel voor 2030 is 0,80%.",
+    "supporting_pages": [86],
+    "supporting_evidence_ids": ["page_86_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; food waste."
+  },
+  {
+    "question_id": "Q008",
+    "reference_answer": "Het due diligence-proces bestaat uit zes stappen. Twintig producten zijn geïdentificeerd die extra aandacht vereisen.",
+    "supporting_pages": [89],
+    "supporting_evidence_ids": ["page_89_chunk_2"],
+    "answerable": true,
+    "notes": "Dutch question; human rights and environmental due diligence."
+  },
+  {
+    "question_id": "Q009",
+    "reference_answer": "Jumbo had 44.485 medewerkers en een eNPS-score van 48.",
+    "supporting_pages": [10],
+    "supporting_evidence_ids": ["page_10_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; employees and engagement."
+  },
+  {
+    "question_id": "Q010",
+    "reference_answer": "De Scope 1- en 2-emissies bedroegen samen 55 kiloton CO2-equivalent. De Scope 3-emissies bedroegen 5.303 kiloton CO2-equivalent.",
+    "supporting_pages": [86],
+    "supporting_evidence_ids": ["page_86_chunk_0"],
+    "answerable": true,
+    "notes": "Dutch question; greenhouse gas emissions."
+  },
+  {
+    "question_id": "Q011",
+    "reference_answer": "Service, assortment and price are the three central elements of Jumbo's commercial strategy.",
+    "supporting_pages": [26],
+    "supporting_evidence_ids": ["page_26_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q012",
+    "reference_answer": "Jumbo's consumer revenue in 2025 was €10.639 billion.",
+    "supporting_pages": [13],
+    "supporting_evidence_ids": ["page_13_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q013",
+    "reference_answer": "Jumbo's net result was €33 million and its debt was €245 million.",
+    "supporting_pages": [4],
+    "supporting_evidence_ids": ["page_4_chunk_2"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q014",
+    "reference_answer": "Jumbo operated 732 stores: 688 in the Netherlands and 44 in Belgium.",
+    "supporting_pages": [4],
+    "supporting_evidence_ids": ["page_4_chunk_2"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q015",
+    "reference_answer": "The five themes are circular operations, more responsible eating, sustainable supply chains, better neighbourhoods together and good employment.",
+    "supporting_pages": [5],
+    "supporting_evidence_ids": ["page_5_chunk_2"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q016",
+    "reference_answer": "Jumbo used 67.5 grams of packaging material per kilogram of product. Its 2030 target is 64.3 grams per kilogram.",
+    "supporting_pages": [100],
+    "supporting_evidence_ids": ["page_100_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q017",
+    "reference_answer": "Jumbo reported a food waste rate of 0.97% in 2025. Its 2030 target is 0.80%.",
+    "supporting_pages": [86],
+    "supporting_evidence_ids": ["page_86_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q018",
+    "reference_answer": "Jumbo's due diligence process consists of six steps, and 20 products were identified for additional attention.",
+    "supporting_pages": [89],
+    "supporting_evidence_ids": ["page_89_chunk_2"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q019",
+    "reference_answer": "Jumbo had 44,485 employees and an eNPS score of 48.",
+    "supporting_pages": [10],
+    "supporting_evidence_ids": ["page_10_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  },
+  {
+    "question_id": "Q020",
+    "reference_answer": "Jumbo's combined Scope 1 and 2 emissions were 55 kilotonnes of CO2 equivalent. Scope 3 emissions were 5,303 kilotonnes of CO2 equivalent.",
+    "supporting_pages": [86],
+    "supporting_evidence_ids": ["page_86_chunk_0"],
+    "answerable": true,
+    "notes": "English question; cross-lingual retrieval from Dutch evidence."
+  }
+]

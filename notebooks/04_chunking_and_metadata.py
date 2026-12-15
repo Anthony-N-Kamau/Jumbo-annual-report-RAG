@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 04 - Chunking and Metadata
 # MAGIC Split extracted report text into overlapping chunks with page references.
@@ -8,12 +12,14 @@
 from pathlib import Path
 import json
 
-INPUT_FILE = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/jumbo_pages.jsonl"
+
+PROCESSED_DIR = Path(
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
 )
-OUTPUT_FILE = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed/jumbo_chunks.jsonl"
-)
+
+INPUT_FILE = PROCESSED_DIR / "jumbo_pages.jsonl"
+
+OUTPUT_FILE = PROCESSED_DIR / "jumbo_chunks.jsonl"
 
 CHUNK_SIZE = 1200
 CHUNK_OVERLAP = 200
@@ -96,3 +102,37 @@ print(f"Output: {OUTPUT_FILE}")
 # Inspect one chunk and its source reference.
 if chunks:
     print(chunks[0])
+
+# COMMAND ----------
+
+
+# Search for relevant passages, excluding the table of contents.
+search_terms = [
+    "commerciële strategie",
+    "totaalomzet",
+    "nettoresultaat",
+    "duurzaamheidsstrategie",
+    "energie en emissies",
+    "verpakkingsmateriaal",
+    "voedselverspilling",
+    "due diligence",
+    "medewerkerstevredenheid",
+    "risicomanagement"
+]
+
+for term in search_terms:
+    matches = [
+        chunk for chunk in chunks
+        if chunk.get("page", 0) > 2
+        and term.lower() in chunk.get("text", "").lower()
+        and "inhoudsopgave" not in chunk.get("text", "").lower()[:100]
+    ]
+
+    print(f"\n{'=' * 65}")
+    print(f"TOPIC: {term} | MATCHES: {len(matches)}")
+
+    for chunk in matches[:3]:
+        print(f"\nChunk ID: {chunk['chunk_id']}")
+        print(f"PDF page: {chunk['page']}")
+        print(f"Text:\n{chunk['text'][:1000]}")
+

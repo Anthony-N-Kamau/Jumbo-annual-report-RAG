@@ -1,8 +1,27 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 02 - Document Ingestion
 # MAGIC
 # MAGIC Extract page-level text from the Jumbo annual report.
+
+# COMMAND ----------
+
+# MAGIC %pip install pymupdf pyyaml
+# MAGIC dbutils.library.restartPython()
+
+# COMMAND ----------
+
+PROCESSED_DIR = (
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
+)
+
+dbutils.fs.mkdirs(PROCESSED_DIR)
+
+print("Processed directory created:", PROCESSED_DIR)
 
 # COMMAND ----------
 
@@ -34,7 +53,7 @@ CONFIG = load_config(PROJECT_ROOT / "configs/ingestion.yaml")
 PDF_PATH = Path(CONFIG["source"]["pdf_path"])
 
 OUTPUT_DIR = Path(
-    "/Volumes/jumbo_intelligence/knowledge/processed"
+    "/Volumes/jumbo_intelligence/knowledge/raw/processed"
 )
 
 OUTPUT_FILE = OUTPUT_DIR / "jumbo_pages.jsonl"
@@ -49,7 +68,7 @@ def extract_pages(pdf_path):
     """Extract text and page metadata using PyMuPDF."""
 
     try:
-        import fitz
+        import pymupdf
     except ImportError as exc:
         raise ImportError(
             "Install PyMuPDF (pymupdf) before running this notebook."
@@ -57,7 +76,7 @@ def extract_pages(pdf_path):
 
     pages = []
 
-    with fitz.open(pdf_path) as document:
+    with pymupdf.open(pdf_path) as document:
         for page_number, page in enumerate(document, start=1):
             pages.append({
                 "page": page_number,
