@@ -1,0 +1,6 @@
+embedding:
+  provider: sentence-transformers
+  model_id: paraphrase-multilingual-mpnet-base-v2
+  dimensions: 768
+  normalize_vectors: true
+  batch_size: 32

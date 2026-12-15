@@ -1,0 +1,7 @@
+chunking:
+  strategy: fixed_size_character
+  target_characters: 1200
+  overlap_characters: 200
+  preserve_page_metadata: true
+
+# Baseline settings. Tune using development data only.

@@ -1,0 +1,13 @@
+evaluation:
+  dataset_path: data/evaluation/questions.jsonl
+  dataset_version: TODO
+  random_seed: 42
+  retrieval_k_values: [1, 3, 5]
+  answer_scoring_scale: [0, 1, 2]
+  blind_human_review: true
+  report_subgroups:
+    - question_language
+    - evidence_type
+    - question_type
+  save_raw_outputs: true
+  save_retrieved_evidence: true

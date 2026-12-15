@@ -1,0 +1,12 @@
+retrieval:
+  method: vector
+  top_k: 5
+  similarity_metric: cosine
+  filters: {}
+
+  reranker:
+    enabled: false
+    model_id: null
+
+# Baseline vector retrieval. Hybrid search and reranking
+# are planned extensions, not currently implemented.

@@ -1,0 +1,11 @@
+# Core project dependencies
+pymupdf
+numpy
+pandas
+sentence-transformers
+openai
+
+# Optional visual extraction and OCR dependencies
+Pillow
+pytesseract
+PyYAML

@@ -1,0 +1,20 @@
+[project]
+name = "jumbo-annual-report-rag"
+version = "0.1.0"
+description = "Bilingual Dutch-English RAG system for the Jumbo 2025 annual report"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pymupdf",
+    "numpy",
+    "pandas",
+    "sentence-transformers",
+    "openai",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "Pillow",
+    "pytesseract",
+]

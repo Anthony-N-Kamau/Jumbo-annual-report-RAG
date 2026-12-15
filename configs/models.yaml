@@ -1,0 +1,18 @@
+generation:
+  prompt_version: v1
+  answer_language: match_question
+  temperature: 0
+  max_output_tokens: 800
+  timeout_seconds: 60
+  max_retries: 2
+
+models:
+  - alias: model_a
+    provider: TODO
+    model_id: TODO
+  - alias: model_b
+    provider: TODO
+    model_id: TODO
+
+# Verify provider support and actual defaults. Equal numeric settings do not
+# necessarily produce equivalent decoding behaviour across providers.

@@ -1,0 +1,13 @@
+source:
+  document_id: jumbo_annual_report_2025
+  pdf_path: /Volumes/jumbo_intelligence/knowledge/raw/Jumbo_annual_report_2025.pdf
+  expected_sha256: null
+
+extraction:
+  native_text: true
+  tables: false
+  render_pages_for_visual_review: true
+  ocr_enabled: false
+  vision_enabled: false
+  preserve_page_numbers: true
+  preserve_bounding_boxes: false

@@ -1,0 +1,17 @@
+{
+  "question_id": "Q001",
+  "question": "Voorbeeldvraag / Example question",
+  "question_language": "nl",
+  "answer_language": "nl",
+  "evidence_type": "text",
+  "question_type": "factual",
+  "reference_answer": "TODO: human-verified answer",
+  "supporting_pages": [
+    1
+  ],
+  "supporting_evidence_ids": [
+    "doc1-p001-b001"
+  ],
+  "answerable": true,
+  "notes": ""
+}

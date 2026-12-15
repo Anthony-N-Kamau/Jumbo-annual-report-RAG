@@ -1,0 +1,48 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+.databrickscfg
+.databricks/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Source documents and derived data
+*.pdf
+data/raw/
+data/processed/
+data/interim/
+data/extracted/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Local experiment outputs
+results/*
+!results/README.md
