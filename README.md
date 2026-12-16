@@ -249,10 +249,4 @@ These are recommendations for future development. They are not features implemen
 
 The annual report PDF is not included in this repository.
 
-Check the relevant copyright and redistribution conditions before sharing the PDF, extracted text or images.
-
-The repository contains `LICENSE_DECISION_REQUIRED.md` because the project's code licensing decision has not yet been finalised. A code licence does not grant rights to the annual report or third-party material.
-
----
-
 **Project purpose:** A reproducible learning project demonstrating the fundamentals of document-based RAG, bilingual retrieval, local LLM generation and practical evaluation.
