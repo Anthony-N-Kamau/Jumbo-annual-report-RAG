@@ -20,6 +20,24 @@ The project uses:
 
 The system retrieves the five most relevant text passages and supplies them to the language model as context for answering a question.
 
+## Project screenshots
+
+### 1. Jumbo annual report
+
+![Jumbo annual report](screenshots/jumbo_annual_report_2025.png)
+
+### 2. Databricks workspace
+
+![Databricks workspace](screenshots/workspace.png)
+
+### 3. Databricks Jobs and Pipelines
+
+![Databricks Jobs and Pipelines](screenshots/jobs_and_pipelines.png)
+
+### 4. Unity Catalog and processed outputs
+
+![Unity Catalog and processed outputs](screenshots/catalog_and_outputs.png)
+
 ## 2. How it works
 
 The project follows these steps:
